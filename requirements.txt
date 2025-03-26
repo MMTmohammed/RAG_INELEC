@@ -1,8 +1,17 @@
-torch==2.6.0
+chromadb
 
-langchain==0.3.19 
-langchain-core==0.3.39
-langchain-community==0.3.18
-langchain-ollama==0.2.3
+ipykernel
 
-pymongo==4.11.1
+langchain
+langchain-core
+langchain-community
+langchain-ollama
+langchain-chroma
+
+psycopg2 
+pymongo 
+pypdf
+
+torch 
+transformers
+-e .
