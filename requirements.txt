@@ -16,4 +16,4 @@ pypdf
 
 torch 
 transformers
--e .
+# -e .

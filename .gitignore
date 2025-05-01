@@ -170,6 +170,5 @@ cython_debug/
 # PyPI configuration file
 .pypirc
 
-
-# local vertial environment
-myenv/
+# setup file 
+RAG_vision_project.egg-info/
