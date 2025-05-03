@@ -2,7 +2,6 @@ from langchain_postgres import PGVector
 from langchain_ollama import OllamaEmbeddings
 from langchain_community.document_loaders import PyMuPDFLoader
 
-from utils.loggger import logging
 import pymupdf
  
 
@@ -14,11 +13,6 @@ embedding_model = OllamaEmbeddings(model=MODLE_NAME)
 
 
 
-class DataPreprocessor:
-  def __init__(self, pdf_file):
-    self.pdf_file = pdf_file 
-
-  logging.info('Start preprocesssing the pdf_file')
   
 
 
