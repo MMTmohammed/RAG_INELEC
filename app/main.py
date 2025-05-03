@@ -1,13 +1,15 @@
 from fastapi import FastAPI
-from app.utils.utils import get_env_variable
+
 from app.routes.entry import entry_route
 from app.routes.document import document_route
+from app.routes.chatHistory import chat_history_router
+
 app = FastAPI()
 
 
-
-app.include_router(document_route)
 app.include_router(entry_route)
+app.include_router(document_route)
+app.include_router(chat_history_router)
 
 
 # @app.on_event('startup')

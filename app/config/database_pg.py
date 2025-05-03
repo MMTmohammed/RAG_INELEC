@@ -8,4 +8,5 @@ load_dotenv()
 
 
 conn = psycopg2.connect(**postgres_conn_config)
+
 cur = conn.cursor()
