@@ -6,7 +6,7 @@ from langchain_postgres import PGVector
 
 
 
-class PDFDocument:
+class DocumentLoader:
   def __init__(self, pdf_path: str, model_name: str, chunk_size: int, chunk_overlap: int):
     self.pdf_path = pdf_path
     self.chunk_size = chunk_size

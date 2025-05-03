@@ -5,11 +5,18 @@ from langchain_community.document_loaders import PyMuPDFLoader
 import pymupdf
  
 
-MODLE_NAME = 'mistral:latest'
-PERSISTE_DIR = "/home/mhmt/Documents/projects/RAG_INELEC/artifacts/data/vector_database"
 
 
-embedding_model = OllamaEmbeddings(model=MODLE_NAME)
+class Retriever:
+  def __init__(self, model_name: str):
+    self.model_name = model_name
+
+
+  def get_embedding_model(self):
+    embedding_model = OllamaEmbeddings(model=self.model_name)
+    return embedding_model
+  
+  
 
 
 
