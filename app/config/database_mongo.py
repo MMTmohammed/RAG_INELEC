@@ -11,4 +11,5 @@ mongodb_name = os.getenv('MONGODB_NAME')
 client = MongoClient(URL)
 
 db = client[mongodb_name]
-db_fs = gridfs.GridFSBucket(db)
+bucket = gridfs.GridFSBucket(db)
+fs = db.fs
