@@ -5,11 +5,11 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
-URL = os.getenv("MONGODB_URL")
-mongodb_name = os.getenv('MONGODB_NAME')
+MONGODB_URL = os.getenv("MONGODB_URL")
+MONGODB_NAME = os.getenv('MONGODB_NAME')
 
-client = MongoClient(URL)
+client = MongoClient(MONGODB_URL)
 
-db = client[mongodb_name]
+db = client[MONGODB_NAME]
 bucket = gridfs.GridFSBucket(db)
 fs = db.fs

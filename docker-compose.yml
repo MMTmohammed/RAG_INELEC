@@ -1,7 +1,7 @@
 services:
   postgresql:
-    image: postgres:alpine
-    container_name: postgres_db
+    image: pgvector/pgvector:pg17
+    container_name: postgresvector
     environment:
       POSTGRES_USER: myuser
       POSTGRES_PASSWORD: mypassword

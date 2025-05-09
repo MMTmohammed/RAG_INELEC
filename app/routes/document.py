@@ -1,11 +1,10 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
-from typing import Annotated
-from app.config.database_mongo import bucket, fs
-from app.schema.schema import list_serial, individual_serial
-from app.models.models import PdfDocument
+from app.database.mongo import bucket, fs
+from app.schemas.schema import list_serial, individual_serial
 from bson import ObjectId
 
 document_route = APIRouter()
+
 
 
 
