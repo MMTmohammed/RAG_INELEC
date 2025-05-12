@@ -1,24 +1,20 @@
-from langchain_core.prompts import (
-  ChatPromptTemplate,
-  SystemMessagePromptTemplate,
-  HumanMessagePromptTemplate,
-  MessagesPlaceholder
-)
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
 
-system_template1 = '''
-using this content {content},
-and this disease type : {disease}
-'''
 
 system_template = '''
-using this content {content},
-and this disease type : {disease}
+You are a helpful and concise radiology assistant.
+Use the retrieved information to answer the question accurately.
+
+Content:
+{content}
+
+Disease of interest:
+{disease}
 '''
 
 prompt_template = ChatPromptTemplate.from_messages([
-  SystemMessagePromptTemplate.from_template(system_template),
+  ("system", system_template),
   MessagesPlaceholder('chat_history'),
-  HumanMessagePromptTemplate.from_template('{content}')]
-)
-
+  ("human", "{content}, {disease}")
+])

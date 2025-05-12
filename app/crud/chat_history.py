@@ -1,33 +1,32 @@
 from app.database.postgres import conn, cur
-from app.models.model import ChatHistory
-from utils.utils import get_env_variable
 
 
-POSTGRES_DB_NAME = get_env_variable("POSTGRES_DB_NAME")
+def insert_to_table(session_id, user_query, ai_response, model, table_name: str):
+    try:
+        cur.execute(
+            f'INSERT INTO {table_name} (session_id, user_query, ai_response, model) VALUES (%s, %s, %s, %s)',
+            (session_id, user_query, ai_response, model)
+        )
+        conn.commit()
+    except Exception as e:
+        conn.rollback()
+        print("Insert error:", e)
 
 
-
-
-def get_chat_history(session_id: int):
-  cur.execute(f'SELECT * FROM {POSTGRES_DB_NAME} WHERE session_id = %s ORDER BY created_at', (session_id))
-  message = []
-  for row in cur.fetchall():
-    message.extend[{
-      {'role': 'system', 'content': row[0]},
-      {'role': 'humane', 'content': row[2]}
-    }]
-  conn.close()
-  return message
-
-
-def insert_to_table(chathistory: ChatHistory):
-  cur.execute(f'INSERT INTO {POSTGRES_DB_NAME} (session_id, user_query, model_answer, model_name, created_at) VALUES'
-              (chathistory['session_id'], 
-               chathistory['user_query'], 
-               chathistory['model_answer'], 
-               chathistory['model_name'],
-               chathistory['created_at']))
-  conn.commit()
-  conn.close()
-  return f'You insert to {POSTGRES_DB_NAME}'
-  
+def get_chat_history(session_id, table_name: str): 
+    try:
+        cur.execute(
+            f'SELECT * FROM {table_name} WHERE session_id = %s ORDER BY created_at',
+            (session_id,)
+        )
+        messages = []
+        for row in cur.fetchall():
+            messages.extend([
+                {'role': 'system', 'content': row[3]},  # Adjust as needed
+                {'role': 'human', 'content': row[2]}
+            ])
+        return messages
+    except Exception as e:
+        conn.rollback()
+        print("Fetch error:", e)
+        return []

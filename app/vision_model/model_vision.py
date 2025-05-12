@@ -1,20 +1,14 @@
 import torchxrayvision as xrv
 import skimage, torch, torchvision
-from dotenv import load_dotenv
-import os 
-
-load_dotenv()
-VISION_MODEL_WIGHT = os.getenv("VISION_MODEL_WEIGHT")
-PREDECTION_THRESHOLD = os.getenv("PREDECTION_THRESHOLD")
 
 
 
-class XrayModel:
-    def __init__(self, image_path: str):
-        self.image_path = image_path
+class DiseaseDetect():
+   def __init__(self, image_path: str, vision_model_name: str):
+      self.image_path = image_path
+      self.vision_model_name = vision_model_name
 
-    def process_image(self):
-      # Prepare the image:
+   def image_process(self):
       img = skimage.io.imread(self.image_path)
       img = xrv.datasets.normalize(img, 255) # convert 8-bit image to [-1024, 1024] range
 
@@ -23,23 +17,20 @@ class XrayModel:
       img = img[None, ...]  # Add channel dimension
 
       transform = torchvision.transforms.Compose([xrv.datasets.XRayCenterCrop(),xrv.datasets.XRayResizer(224)])
+
       img = transform(img)
       img = torch.from_numpy(img)
-
       return img
-    
-    def predict(self):
-      img = self.process_image
+
+   def get_output(self):
+      processed_img = self.image_process()
       # Load model and process image
-      model = xrv.models.DenseNet(weights=VISION_MODEL_WIGHT)
-      outputs = model(img[None,...]) # or model.features(img[None,...]) 
+      model = xrv.models.DenseNet(weights=self.vision_model_name)
+      outputs = model(processed_img[None,...]) # or model.features(img[None,...]) 
 
       # Print results
-      disease_percentages = dict(zip(model.pathologies,outputs[0].detach().numpy()))
+      disease_persentage = dict(zip(model.pathologies,outputs[0].detach().numpy()))
 
-      desire_percentage = {}
-      for disease, perc in disease_percentages.items():
-         if perc > PREDECTION_THRESHOLD: 
-            desire_percentage[disease] = perc
-      
-      return desire_percentage
+      disease_name = max(disease_persentage, key=disease_persentage.get)
+          
+      return disease_name

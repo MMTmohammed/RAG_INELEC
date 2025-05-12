@@ -23,8 +23,7 @@ class Indexer():
 
 
   def get_embedding_model(self):
-    embedding_model = OllamaEmbeddings(model=self.model_name)
-    return embedding_model
+    return OllamaEmbeddings(model=self.model_name)
 
   def load_doc(self):
     loader = PyMuPDFLoader(self.doc_path)
@@ -65,12 +64,10 @@ class Indexer():
   def metadta(self):
     chunks = self.split_doc()
     doc = self.load_doc()
-
-    metadata = {
+    return {
       'Collection name': self.pg_vector_collection_name,
       'Source': self.doc_path,
       'Number of documents ': len(doc),
       'Number of chunks': len(chunks),
       'Size of embedding model': self.get_embed_size()
     }
-    return metadata

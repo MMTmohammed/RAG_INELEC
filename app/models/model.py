@@ -4,7 +4,7 @@ from app.database.postgres import conn, cur
 
 def create_tabel_chat_history(table_name: str):
   cur.execute(f"""
-              CREATE TABLE IF NOT EXISTS chat_history(
+              CREATE TABLE IF NOT EXISTS {table_name}(
               id SERIAL PRIMARY KEY,
               session_id VARCHAR,
               user_query VARCHAR,
