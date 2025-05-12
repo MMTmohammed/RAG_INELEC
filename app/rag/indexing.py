@@ -5,7 +5,7 @@ from langchain_postgres import PGVector
 
 
 
-class DocumentLoader():
+class Indexer():
   def __init__(self, 
                doc_path: str, 
                model_name: str, 

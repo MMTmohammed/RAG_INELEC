@@ -1,7 +1,7 @@
 from app.rag.indexing import DocumentLoader
 from app.rag.retriever import Retriever
 from app.rag.generator import Generator
-from app.prompt import prompt_template
+from app.rag.prompt import prompt_template
 from app.utils.utils import get_env_variable
 from app.crud.chat_history import add_chat_history, get_chat_history
 from app.database.mongo import bucket

@@ -173,5 +173,6 @@ cython_debug/
 # setup file 
 RAG_vision_project.egg-info/
 
-# test file 
+# testing file and notebook 
 app/test.py
+notebooks/test.ipynb

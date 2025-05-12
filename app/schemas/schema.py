@@ -1,5 +1,11 @@
 from pydantic import BaseModel
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from datetime import datetime
+
+
+class IndexerSetting(BaseSettings):
+   
+
 
 
 class ChatHistory(BaseModel):

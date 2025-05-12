@@ -20,7 +20,7 @@ def get_chat_history(session_id: int):
   return message
 
 
-def add_chat_history(chathistory: ChatHistory):
+def insert_to_table(chathistory: ChatHistory):
   cur.execute(f'INSERT INTO {POSTGRES_DB_NAME} (session_id, user_query, model_answer, model_name, created_at) VALUES'
               (chathistory['session_id'], 
                chathistory['user_query'], 
