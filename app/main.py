@@ -1,10 +1,11 @@
 from fastapi import FastAPI
+from mangum import Mangum
 from contextlib import asynccontextmanager
 from utils.utils import get_env_variable
 
 from app.models.model import create_tabel_chat_history, add_vector_extension
 from app.utils.logger import logging
-from app.routes.document import document_route
+from app.routes.documents import file_route
 from app.routes.rag import rag_route
 
 
@@ -32,5 +33,7 @@ def get_entry():
     'version': APP_VERSION
   }
 
-app.include_router(document_route)
+app.include_router(file_route)
 app.include_router(rag_route)
+
+handler = Mangum(app)

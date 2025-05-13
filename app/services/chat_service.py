@@ -5,7 +5,7 @@ from app.vision_model.model_vision import DiseaseDetect
 from app.rag.prompt import prompt_template
 from app.utils.utils import get_env_variable
 from app.crud.chat_history import insert_to_table, get_chat_history
-from app.database.mongo import bucket
+from app.utils.logger import logging
 from app.database.postgres import vector_conn
 
 from langchain_core.output_parsers import StrOutputParser
@@ -42,16 +42,19 @@ class RagService:
         vector_store = indexer.save_to_pgvector()
         retriever = Retriever(user_query=self.query, pgvector=vector_store)
         retriever_content = retriever.retriever()
+        logging.info(f"Retrieve {len(retriever_content)} documents from the vector database")
 
         chat_model = Generator(self.CHAT_MODEL_NAME).get_chat_model()
         disease_detect = DiseaseDetect(
             image_path=self.image_path,
             vision_model_name=self.VISION_MODEL_WIGHT
         )
+        logging.info(f"Extract the disease type : {disease_detect} from image {self.image_path}")
 
-        chat_history = get_chat_history(self.session_id, table_name=self.PG_TABLE_NAME)
+        chat_history = get_chat_history(self.session_id)
 
         chain = prompt_template | chat_model | StrOutputParser()
+        logging.info('Crate chain successfully')
 
         response = chain.invoke({
             "content": retriever_content,
@@ -59,12 +62,12 @@ class RagService:
             "chat_history": chat_history
         })
 
+        logging.info("Insert chat history to the database")
         insert_to_table(
             session_id=self.session_id,
             user_query=self.query,
             ai_response=response,
-            model=self.CHAT_MODEL_NAME,
-            table_name=self.PG_TABLE_NAME
+            model=self.CHAT_MODEL_NAME
         )
 
         return response

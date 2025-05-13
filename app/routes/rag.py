@@ -1,32 +1,18 @@
-from fastapi import APIRouter
-import uuid
+from fastapi import APIRouter, Form
 
-from app.crud.chat_history import get_chat_history, add_chat_history
-from app.rag.prompt import prompt_template
-from app.rag.indexing import Indexer
-from app.rag.retriever import Retriever
-from app.rag.generator import Generator
+from app.crud.doc_load import FileService
+from app.services.chat_service import RagService
+
 
 rag_route = APIRouter()
 
+file_service = FileService()
 
-indexer = Indexer(
-  doc_path=,
-  model_name=,
-  chunk_size=,
-  chunk_overlap=,
-  pg_vector_collection_name=,
-  pg_vector_conn=
-)
+@rag_route.post("/generate")
+async def generate_answer(query: str = Form(...), image_path: str = Form(...), pdf_path: str = Form(...)):
+    if file_service.count_files() == 0:
+        return {"message": "No documents found in the database for generation"}
 
-retriever = Retriever(
-  user_query=,
-  top_k=,
-  pgvector=,
-  search_type="mmr",
-)
-
-generator = Generator(
-  prompt=,
-  model_name=
-)
+    rag_service = RagService(query=query, image_path=image_path, pdf_path=pdf_path)
+    response = rag_service.run()
+    return {"response": response}

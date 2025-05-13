@@ -2,6 +2,7 @@ from langchain_community.document_loaders import PyMuPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_ollama import OllamaEmbeddings
 from langchain_postgres import PGVector
+from app.utils.logger import logging
 
 
 
@@ -28,6 +29,7 @@ class Indexer():
   def load_doc(self):
     loader = PyMuPDFLoader(self.doc_path)
     doc = loader.load()
+    logging.info("Load the documents")
     return doc
   
   def split_doc(self):
@@ -39,6 +41,7 @@ class Indexer():
     )
     
     chunks = doc_splitter.split_documents(documents=doc)
+    logging.info(f'Split document into: {len(chunks)} chunks')
     return chunks
   
   def save_to_pgvector(self):
@@ -51,6 +54,7 @@ class Indexer():
       connection=self.pg_vector_conn,
       collection_name=self.pg_vector_collection_name
     )
+    logging.info(f'Save the vector into vecto base : <{self.pg_vector_collection_name}> is Seccessfully')
     return vector_store
   
   def get_embed_size(self): 
